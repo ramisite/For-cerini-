@@ -3,26 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إلى سيرين ✨</title>
+  <title>إلى سيرين 💕</title>
   <style>
-    :root {
-      --bg1: #16091d;
-      --bg2: #3a1138;
-      --card: rgba(255, 255, 255, 0.08);
-      --border: rgba(255, 255, 255, 0.16);
-      --text: #fff7fb;
-      --muted: #f1cde0;
-      --accent: #ff5fa2;
-      --accent2: #ff9ec7;
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: radial-gradient(circle at top, var(--bg2), var(--bg1) 70%);
-      color: var(--text);
+      background: linear-gradient(160deg, #ffe4f0 0%, #ffd1e6 45%, #fff5fa 100%);
+      color: #4a1533;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -41,12 +30,12 @@
     .heart {
       position: absolute;
       bottom: -30px;
-      color: rgba(255, 120, 175, 0.35);
+      color: rgba(236, 72, 153, 0.35);
       animation: floatUp linear infinite;
     }
 
     @keyframes floatUp {
-      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      0% { transform: translateY(0) scale(0.85); opacity: 0; }
       15% { opacity: 1; }
       100% { transform: translateY(-110vh) scale(1.25); opacity: 0; }
     }
@@ -55,57 +44,112 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 520px;
+      max-width: 480px;
+      text-align: center;
     }
 
-    .view {
+    .envelope-box {
+      cursor: pointer;
+      padding: 20px 10px;
+    }
+
+    .envelope {
+      position: relative;
+      width: 270px;
+      height: 175px;
+      margin: 0 auto 22px;
+      background: linear-gradient(180deg, #ff7eb6, #f43f8e);
+      border-radius: 14px;
+      box-shadow: 0 20px 45px rgba(219, 39, 119, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-left: 135px solid transparent;
+      border-right: 135px solid transparent;
+      border-top: 98px solid #ff9ec7;
+      border-radius: 14px 14px 0 0;
+      transform-origin: top;
+      transition: transform 0.6s ease;
+    }
+
+    .envelope.open::before { transform: rotateX(180deg); }
+
+    .seal {
+      position: relative;
+      z-index: 2;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #fff;
+      color: #ec4899;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+      margin-top: 24px;
+    }
+
+    .tap-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: #9d174d;
+    }
+
+    .card {
       display: none;
-      background: var(--card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      backdrop-filter: blur(12px);
       border-radius: 26px;
       padding: 32px 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      text-align: center;
-      animation: fadeIn 0.35s ease;
+      box-shadow: 0 22px 50px rgba(219, 39, 119, 0.18);
+      animation: popIn 0.45s ease;
     }
 
-    .view.active { display: block; }
+    .card.show { display: block; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .badge {
       display: inline-block;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 95, 162, 0.18);
-      border: 1px solid rgba(255, 158, 199, 0.35);
-      color: var(--accent2);
+      background: #fce7f3;
+      color: #be185d;
       font-size: 13px;
-      margin-bottom: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
     }
 
     h1 {
-      font-size: 28px;
+      font-size: 26px;
+      color: #831843;
       margin-bottom: 14px;
-      letter-spacing: -0.3px;
     }
 
     .letter {
       font-size: 17px;
       line-height: 1.95;
-      color: var(--muted);
-      margin-bottom: 26px;
+      color: #5c2742;
+      margin-bottom: 22px;
       white-space: pre-line;
     }
 
     .signature {
       font-weight: 700;
-      color: var(--text);
-      margin-bottom: 24px;
+      color: #9d174d;
+      margin-bottom: 22px;
       font-size: 16px;
     }
 
@@ -115,65 +159,15 @@
       justify-content: center;
       gap: 10px;
       width: 100%;
-      padding: 15px 22px;
+      padding: 15px 20px;
       border: none;
       border-radius: 16px;
-      background: linear-gradient(135deg, var(--accent), #d93882);
+      background: linear-gradient(135deg, #ec4899, #db2777);
       color: #fff;
       font-size: 16px;
       font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
-      box-shadow: 0 12px 28px rgba(255, 95, 162, 0.35);
-    }
-
-    .btn:active { transform: scale(0.98); }
-
-    .btn-ghost {
-      margin-top: 12px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border);
-      box-shadow: none;
-      font-size: 14px;
-      padding: 12px 18px;
-    }
-
-    .disc {
-      width: 116px;
-      height: 116px;
-      margin: 12px auto 22px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #ff85b8 0%, #9b1d5c 68%, #220b1b 100%);
-      border: 4px solid rgba(255, 255, 255, 0.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-      box-shadow: 0 14px 36px rgba(255, 95, 162, 0.3);
-    }
-
-    .disc.spinning { animation: spin 7s linear infinite; }
-
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .song-title { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
-    .song-sub { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
-
-    audio {
-      width: 100%;
-      border-radius: 12px;
-      margin-bottom: 14px;
-    }
-
-    .hint {
-      font-size: 12.5px;
-      color: var(--muted);
-      opacity: 0.85;
-      margin-top: 8px;
-      line-height: 1.6;
+      text-decoration: none;
+      box-shadow: 0 12px 26px rgba(219, 39, 119, 0.3);
     }
   </style>
 </head>
@@ -181,98 +175,58 @@
   <div class="hearts" id="hearts"></div>
 
   <main class="wrap">
-    <section class="view active" id="letterView">
-      <div class="badge">رسالة خاصة لـ سيرين</div>
-      <h1>كل عام وأنتِ الأقرب لقلبي ✨</h1>
+    <div class="envelope-box" id="envelopeBox">
+      <div class="envelope" id="envelope">
+        <div class="seal">💌</div>
+      </div>
+      <div class="tap-text">اضغطي لفتح الظرف يا سيرين 💕</div>
+    </div>
+
+    <section class="card" id="letterCard">
+      <div class="badge">إلى سيرين</div>
+      <h1>كل عام وأنتِ أجمل ما في أيامي 🌸</h1>
       <p class="letter">
         بعض الأشخاص لا يمرّون في حياتنا مرور الكرام، بل يصبحون الطمأنينة التي نعود إليها كلما تعبنا.
         وجودك وحده يكفي ليُهذّب ضجيج الأيام ويمنح التفاصيل معنى أجمل.
       </p>
       <div class="signature">— rami</div>
-      <button class="btn" id="goSongBtn" type="button">
-        <span>انتقل إلى صفحة الأغنية</span>
-        <span>🎧</span>
-      </button>
-    </section>
-    <section class="view" id="songView">
-      <div class="badge">صفحة الأغنية</div>
-      <div class="disc" id="disc">♪</div>
-      <div class="song-title" id="songTitle">BLUE LOVE</div>
-      <div class="song-sub">مهداة إليكِ</div>
 
-      <audio id="audioPlayer" controls preload="metadata"></audio>
-
-      <button class="btn" id="togglePlayBtn" type="button">تشغيل / إيقاف</button>
-      <button class="btn btn-ghost" id="backLetterBtn" type="button">العودة إلى الرسالة</button>
-
-      <p class="hint" id="audioStatus"></p>
+      <!-- بدّل رابط اليوتيوب هنا برابط الأغنية اللي تحبها -->
+      <a
+        class="btn"
+        href="https://www.youtube.com/results?search_query=ElgrandeToto+BLUE+LOVE"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>اسمعي الأغنية على YouTube</span>
+        <span>🎶</span>
+      </a>
     </section>
   </main>
   <script>
-    const SONG_FILE = "ElgrandeToto BLUE LOVE.mp3";
+    const envelopeBox = document.getElementById("envelopeBox");
+    const envelope = document.getElementById("envelope");
+    const letterCard = document.getElementById("letterCard");
 
-    const letterView = document.getElementById("letterView");
-    const songView = document.getElementById("songView");
-    const goSongBtn = document.getElementById("goSongBtn");
-    const backLetterBtn = document.getElementById("backLetterBtn");
-    const togglePlayBtn = document.getElementById("togglePlayBtn");
-    const audioPlayer = document.getElementById("audioPlayer");
-    const disc = document.getElementById("disc");
-    const audioStatus = document.getElementById("audioStatus");
-
-    audioPlayer.src = "./" + encodeURIComponent(SONG_FILE);
-
-    function showView(target) {
-      letterView.classList.toggle("active", target === "letter");
-      songView.classList.toggle("active", target === "song");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    goSongBtn.addEventListener("click", () => {
-      showView("song");
-      audioPlayer.play().catch(() => {
-        audioStatus.textContent = "اضغط زر التشغيل لتبدأ الأغنية.";
-      });
+    envelopeBox.addEventListener("click", () => {
+      envelope.classList.add("open");
+      setTimeout(() => {
+        envelopeBox.style.display = "none";
+        letterCard.classList.add("show");
+      }, 420);
     });
 
-    backLetterBtn.addEventListener("click", () => {
-      showView("letter");
-    });
-
-    togglePlayBtn.addEventListener("click", () => {
-      if (audioPlayer.paused) {
-        audioPlayer.play().catch(() => {});
-      } else {
-        audioPlayer.pause();
-      }
-    });
-
-    audioPlayer.addEventListener("play", () => {
-      disc.classList.add("spinning");
-      audioStatus.textContent = "جاري التشغيل...";
-    });
-
-    audioPlayer.addEventListener("pause", () => {
-      disc.classList.remove("spinning");
-    });
-
-    audioPlayer.addEventListener("error", () => {
-      disc.classList.remove("spinning");
-      audioStatus.textContent =
-        "تأكد أن ملف الأغنية مرفوع في نفس المستودع بنفس الاسم في SONG_FILE.";
-    });
-
-    const heartsContainer = document.getElementById("hearts");
-    const symbols = ["♥", "♡", "✦"];
-    for (let i = 0; i < 14; i++) {
+    const hearts = document.getElementById("hearts");
+    const icons = ["♥", "♡", "✿"];
+    for (let i = 0; i < 16; i++) {
       const el = document.createElement("span");
       el.className = "heart";
-      el.textContent = symbols[i % symbols.length];
+      el.textContent = icons[i % icons.length];
       el.style.left = Math.random() * 100 + "%";
       el.style.fontSize = 14 + Math.random() * 14 + "px";
-      el.style.animationDuration = 8 + Math.random() * 8 + "s";
-      el.style.animationDelay = Math.random() * 6 + "s";
-      heartsContainer.appendChild(el);
+      el.style.animationDuration = 7 + Math.random() * 8 + "s";
+      el.style.animationDelay = Math.random() * 5 + "s";
+      hearts.appendChild(el);
     }
   </script>
 </body>
