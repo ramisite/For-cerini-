@@ -3,288 +3,277 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رسالة رأس السنة 2027 لسيرين</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+  <title>إلى سيرين ✨</title>
   <style>
     :root {
-      --bg-top: #fff9fb;
-      --bg-bottom: #fde6ef;
-      --card: #ffffff;
-      --ink: #3c2630;
-      --muted: #8a6473;
-      --rose: #e37ba1;
-      --rose-dark: #c4547e;
-      --border: #f5d3e0;
+      --bg1: #16091d;
+      --bg2: #3a1138;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #fff7fb;
+      --muted: #f1cde0;
+      --accent: #ff5fa2;
+      --accent2: #ff9ec7;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      min-height: 100dvh;
-      font-family: 'Alexandria', sans-serif;
-      color: var(--ink);
-      background: radial-gradient(circle at top, #ffffff 0%, var(--bg-top) 45%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, var(--bg2), var(--bg1) 70%);
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px 14px 40px;
+      padding: 20px;
       overflow-x: hidden;
     }
-    .hearts-layer {
+
+    .hearts {
       position: fixed;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
       z-index: 0;
     }
-    .app {
+
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      color: rgba(255, 120, 175, 0.35);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      15% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.25); opacity: 0; }
+    }
+
+    .wrap {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 440px;
+      max-width: 520px;
     }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--border);
-      padding: 6px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(196, 84, 126, 0.08);
-    }
-    .tab-btn {
-      flex: 1;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 10px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
-      color: #fff;
-    }
-    .page { display: none; }
-    .page.active { display: block; }
-    .card {
+
+    .view {
+      display: none;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 26px 22px;
-      box-shadow: 0 18px 45px rgba(196, 84, 126, 0.12);
+      backdrop-filter: blur(14px);
+      border-radius: 26px;
+      padding: 32px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       text-align: center;
+      animation: fadeIn 0.35s ease;
     }
+
+    .view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .badge {
       display: inline-block;
-      font-size: 0.78rem;
-      color: var(--rose-dark);
-      background: #fff0f5;
-      border: 1px solid var(--border);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      background: rgba(255, 95, 162, 0.18);
+      border: 1px solid rgba(255, 158, 199, 0.35);
+      color: var(--accent2);
+      font-size: 13px;
+      margin-bottom: 16px;
     }
+
     h1 {
-      font-family: 'Amiri', serif;
-      font-size: 1.9rem;
-      margin-bottom: 10px;
-      color: #4a2334;
-    }
-    .letter {
-      font-family: 'Amiri', serif;
-      font-size: 1.2rem;
-      line-height: 1.95;
-      color: var(--ink);
-      margin: 14px 0 18px;
-    }
-    .signature-box {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--border);
-    }
-    .signature {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2.5rem;
-      color: #111111;
-      direction: ltr;
-      display: inline-block;
-      transform: rotate(-3deg);
-    }
-    .btn {
-      width: 100%;
-      border: 0;
-      border-radius: 16px;
-      padding: 13px 16px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
-      color: #fff;
-      margin-top: 10px;
-      text-decoration: none;
-      display: inline-block;
-    }
-    .btn-ghost {
-      background: #fff5f8;
-      color: var(--rose-dark);
-      border: 1px solid var(--border);
-    }
-    .counter-box {
-      background: #fff6f9;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px;
-      margin: 14px 0 18px;
-    }
-    .counter-date { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
-    .counter-val { font-size: 1.05rem; font-weight: 700; color: var(--rose-dark); }
-    .polaroid {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 10px 10px 14px;
+      font-size: 28px;
       margin-bottom: 14px;
-      box-shadow: 0 10px 24px rgba(196, 84, 126, 0.08);
+      letter-spacing: -0.3px;
     }
-    .polaroid img {
+
+    .letter {
+      font-size: 17px;
+      line-height: 1.95;
+      color: var(--muted);
+      margin-bottom: 26px;
+      white-space: pre-line;
+    }
+
+    .signature {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 24px;
+      font-size: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border-radius: 12px;
-      display: block;
-      background: #fff3f7;
+      padding: 15px 22px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), #d93882);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 12px 28px rgba(255, 95, 162, 0.35);
     }
-    .polaroid p {
-      font-family: 'Amiri', serif;
-      font-size: 1.1rem;
-      margin-top: 10px;
-      color: #4a2334;
-    }
-    .music-card {
-      background: #fff6f9;
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-ghost {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 16px;
-      margin-top: 14px;
+      box-shadow: none;
+      font-size: 14px;
+      padding: 12px 18px;
     }
-    .music-title { font-weight: 700; color: #4a2334; font-size: 1rem; }
-    .music-sub { font-size: 0.82rem; color: var(--muted); margin: 4px 0 12px; }
-    .love-line {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2rem;
-      color: var(--rose-dark);
-      direction: ltr;
-      margin-top: 14px;
+
+    .disc {
+      width: 116px;
+      height: 116px;
+      margin: 12px auto 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ff85b8 0%, #9b1d5c 68%, #220b1b 100%);
+      border: 4px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      box-shadow: 0 14px 36px rgba(255, 95, 162, 0.3);
     }
-    .wish-line {
-      font-family: 'Amiri', serif;
-      font-size: 1.25rem;
-      color: #4a2334;
-      margin-top: 6px;
+
+    .disc.spinning { animation: spin 7s linear infinite; }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .song-title { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .song-sub { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+
+    audio {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      opacity: 0.85;
+      margin-top: 8px;
+      line-height: 1.6;
     }
   </style>
 </head>
 <body>
-  <div class="hearts-layer" id="heartsLayer"></div>
-  <main class="app">
-    <nav class="tabs">
-      <button class="tab-btn active" data-tab="letterPage">رسالة 2027</button>
-      <button class="tab-btn" data-tab="memoriesPage">ذكرياتنا</button>
-    </nav>
+  <div class="hearts" id="hearts"></div>
 
-    <section class="page active" id="letterPage">
-      <div class="card">
-        <span class="badge">00:00 • بداية 2027</span>
-        <h1>كل عام وأنتِ أجمل ما في حياتي يا سيرين</h1>
-        <p class="letter">
-          مع أول ثانية من السنة الجديدة، حبيت نكون أول من يهمس لك بالحب.
-          وجودك في أيامي نعمة كبيرة، وضحكتك هي الطمأنينة اللي ترجعلي روحي.
-          أتمنى أن تكون كل أعوامي معك.
-        </p>
-        <button class="btn" id="celebrateBtn">أطلق قلوب الاحتفال ✨</button>
-        <div class="signature-box">
-          <span class="signature">rami</span>
-        </div>
-      </div>
+  <main class="wrap">
+    <section class="view active" id="letterView">
+      <div class="badge">رسالة خاصة لـ سيرين</div>
+      <h1>كل عام وأنتِ الأقرب لقلبي ✨</h1>
+      <p class="letter">
+        بعض الأشخاص لا يمرّون في حياتنا مرور الكرام، بل يصبحون الطمأنينة التي نعود إليها كلما تعبنا.
+        وجودك وحده يكفي ليُهذّب ضجيج الأيام ويمنح التفاصيل معنى أجمل.
+      </p>
+      <div class="signature">— rami</div>
+      <button class="btn" id="goSongBtn" type="button">
+        <span>انتقل إلى صفحة الأغنية</span>
+        <span>🎧</span>
+      </button>
     </section>
+    <section class="view" id="songView">
+      <div class="badge">صفحة الأغنية</div>
+      <div class="disc" id="disc">♪</div>
+      <div class="song-title" id="songTitle">BLUE LOVE</div>
+      <div class="song-sub">مهداة إليكِ</div>
 
-    <section class="page" id="memoriesPage">
-      <div class="card">
-        <span class="badge">قصتنا معاً</span>
-        <h1>ذكرياتنا المحفوظة</h1>
-        <div class="counter-box">
-          <div class="counter-date">منذ 2023/11/13</div>
-          <div class="counter-val" id="sinceCounter">جاري الحساب...</div>
-        </div>
-        <div class="music-card">
-          <div class="music-title">Blue Love — ElGrandeToto</div>
-          <div class="music-sub">شغّلها من يوتيوب أو اختر ملف MP3 من هاتفك</div>
-          <a class="btn" href="https://www.youtube.com/results?search_query=ElGrandeToto+Blue+Love" target="_blank" rel="noopener">فتح في YouTube ↗</a>
-          <label class="btn btn-ghost" for="mp3Input">تشغيل ملف MP3 من الهاتف 🎧</label>
-          <input type="file" id="mp3Input" accept="audio/*" hidden />
-          <audio id="audioPlayer" controls style="width:100%;margin-top:10px;display:none;"></audio>
-          <div class="love-line">I will always love you my blue love</div>
-          <div class="wish-line">أتمنى أن تكون كل أعوامي معك</div>
-        </div>
-      </div>
+      <audio id="audioPlayer" controls preload="metadata"></audio>
+
+      <button class="btn" id="togglePlayBtn" type="button">تشغيل / إيقاف</button>
+      <button class="btn btn-ghost" id="backLetterBtn" type="button">العودة إلى الرسالة</button>
+
+      <p class="hint" id="audioStatus"></p>
     </section>
   </main>
   <script>
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const pages = document.querySelectorAll('.page');
-    tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        tabBtns.forEach(b => b.classList.remove('active'));
-        pages.forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.tab).classList.add('active');
+    const SONG_FILE = "ElgrandeToto BLUE LOVE.mp3";
+
+    const letterView = document.getElementById("letterView");
+    const songView = document.getElementById("songView");
+    const goSongBtn = document.getElementById("goSongBtn");
+    const backLetterBtn = document.getElementById("backLetterBtn");
+    const togglePlayBtn = document.getElementById("togglePlayBtn");
+    const audioPlayer = document.getElementById("audioPlayer");
+    const disc = document.getElementById("disc");
+    const audioStatus = document.getElementById("audioStatus");
+
+    audioPlayer.src = "./" + encodeURIComponent(SONG_FILE);
+
+    function showView(target) {
+      letterView.classList.toggle("active", target === "letter");
+      songView.classList.toggle("active", target === "song");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    goSongBtn.addEventListener("click", () => {
+      showView("song");
+      audioPlayer.play().catch(() => {
+        audioStatus.textContent = "اضغط زر التشغيل لتبدأ الأغنية.";
       });
     });
 
-    const startDate = new Date(2023, 10, 13, 0, 0, 0);
-    const counterEl = document.getElementById('sinceCounter');
-    function updateCounter() {
-      const diff = Math.max(0, Date.now() - startDate.getTime());
-      const days = Math.floor(diff / 86400000);
-      const hours = Math.floor((diff % 86400000) / 3600000);
-      const mins = Math.floor((diff % 3600000) / 60000);
-      counterEl.textContent = `${days} يوم • ${hours} ساعة • ${mins} دقيقة`;
-    }
-    updateCounter();
-    setInterval(updateCounter, 60000);
-
-    const layer = document.getElementById('heartsLayer');
-    function spawnHeart() {
-      const h = document.createElement('span');
-      h.textContent = Math.random() > 0.4 ? '💗' : '🤍';
-      h.style.cssText = `position:absolute;bottom:-24px;left:${Math.random()*100}%;font-size:${14+Math.random()*14}px;opacity:0.75;transition:transform 4.5s linear,opacity 4.5s linear;`;
-      layer.appendChild(h);
-      requestAnimationFrame(() => {
-        h.style.transform = `translateY(-115vh) translateX(${(Math.random()-0.5)*70}px)`;
-        h.style.opacity = '0';
-      });
-      setTimeout(() => h.remove(), 4600);
-    }
-    setInterval(spawnHeart, 900);
-    document.getElementById('celebrateBtn').addEventListener('click', () => {
-      for (let i = 0; i < 16; i++) setTimeout(spawnHeart, i * 90);
+    backLetterBtn.addEventListener("click", () => {
+      showView("letter");
     });
 
-    const mp3Input = document.getElementById('mp3Input');
-    const audioPlayer = document.getElementById('audioPlayer');
-    mp3Input.addEventListener('change', () => {
-      const file = mp3Input.files?.[0];
-      if (!file) return;
-      audioPlayer.src = URL.createObjectURL(file);
-      audioPlayer.style.display = 'block';
-      audioPlayer.play().catch(() => {});
+    togglePlayBtn.addEventListener("click", () => {
+      if (audioPlayer.paused) {
+        audioPlayer.play().catch(() => {});
+      } else {
+        audioPlayer.pause();
+      }
     });
+
+    audioPlayer.addEventListener("play", () => {
+      disc.classList.add("spinning");
+      audioStatus.textContent = "جاري التشغيل...";
+    });
+
+    audioPlayer.addEventListener("pause", () => {
+      disc.classList.remove("spinning");
+    });
+
+    audioPlayer.addEventListener("error", () => {
+      disc.classList.remove("spinning");
+      audioStatus.textContent =
+        "تأكد أن ملف الأغنية مرفوع في نفس المستودع بنفس الاسم في SONG_FILE.";
+    });
+
+    const heartsContainer = document.getElementById("hearts");
+    const symbols = ["♥", "♡", "✦"];
+    for (let i = 0; i < 14; i++) {
+      const el = document.createElement("span");
+      el.className = "heart";
+      el.textContent = symbols[i % symbols.length];
+      el.style.left = Math.random() * 100 + "%";
+      el.style.fontSize = 14 + Math.random() * 14 + "px";
+      el.style.animationDuration = 8 + Math.random() * 8 + "s";
+      el.style.animationDelay = Math.random() * 6 + "s";
+      heartsContainer.appendChild(el);
+    }
   </script>
 </body>
 </html>
